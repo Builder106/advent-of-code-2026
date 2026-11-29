@@ -1,0 +1,28 @@
+{
+  "name": "aoc-visualizer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Replays a trace written by an Advent of Code solution as a short video.",
+  "scripts": {
+    "studio": "remotion studio src/Root.tsx",
+    "render": "remotion render src/Root.tsx aoc-grid-run",
+    "still": "remotion still src/Root.tsx aoc-grid-run",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible-mono": "^5.3.0",
+    "@remotion/cli": "4.0.545",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.545",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.0"
+  }
+}
