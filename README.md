@@ -1,0 +1,32 @@
+# Advent of Code 2026
+
+These are my solutions to Advent of Code 2026, a set of programming puzzles that unlock one a day from December 1. Last year there were twelve, and I expect the same this year.
+
+Each day I pick OCaml, Python or TypeScript, solve the puzzle myself, and post a short video of it on X and LinkedIn. I use tools only for the graphics in the posts. I'm doing this in public so anyone can see what each day took.
+
+## Daily results
+
+Each row has the language, how long each part takes to run, and the number of lines. The numbers come from real runs. Every day is a different puzzle in a different language, so the timings can't tell you which language is faster.
+
+| Day | Language | Part 1 (ms) | Part 2 (ms) | Lines |
+| :-- | :-- | --: | --: | --: |
+| [1](https://adventofcode.com/2026/day/1) |  |  |  |  |
+| [2](https://adventofcode.com/2026/day/2) |  |  |  |  |
+| [3](https://adventofcode.com/2026/day/3) |  |  |  |  |
+| [4](https://adventofcode.com/2026/day/4) |  |  |  |  |
+| [5](https://adventofcode.com/2026/day/5) |  |  |  |  |
+| [6](https://adventofcode.com/2026/day/6) |  |  |  |  |
+| [7](https://adventofcode.com/2026/day/7) |  |  |  |  |
+| [8](https://adventofcode.com/2026/day/8) |  |  |  |  |
+| [9](https://adventofcode.com/2026/day/9) |  |  |  |  |
+| [10](https://adventofcode.com/2026/day/10) |  |  |  |  |
+| [11](https://adventofcode.com/2026/day/11) |  |  |  |  |
+| [12](https://adventofcode.com/2026/day/12) |  |  |  |  |
+
+## Puzzle text and data
+
+Every person gets their own puzzle data from the site, and Advent of Code asks people not to publish it or the puzzle text. This repo has neither. The day numbers in the table link to the puzzles. To run a solution, download your own data from the site first.
+
+## Folders
+
+Each day gets a folder, `day01` through `day12`, and one commit.
