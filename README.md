@@ -2,7 +2,7 @@
 
 These are my solutions to Advent of Code 2026, a set of programming puzzles that unlock one a day from December 1. Last year there were twelve, and I expect the same this year.
 
-Each day I pick OCaml, Python or TypeScript, solve the puzzle myself, and post a short video of it on X and LinkedIn. I use tools only for the graphics in the posts. I'm doing this in public so anyone can see what each day took.
+Each day I pick OCaml, Python or TypeScript, solve the puzzle myself, and post a short video of it on X and LinkedIn. I use tools only for the graphics in the posts, and the one that makes them is in [visualizer](visualizer). I'm doing this in public so anyone can see what each day took.
 
 ## Daily results
 
@@ -29,4 +29,4 @@ Every person gets their own puzzle data from the site, and Advent of Code asks p
 
 ## Folders
 
-Each day gets a folder, `day01` through `day12`, and one commit.
+Each day gets a folder, `day01` through `day12`, and one commit. The `visualizer` folder is separate and has its own README.
