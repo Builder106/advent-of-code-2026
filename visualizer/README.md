@@ -28,6 +28,10 @@ npm run render -- out/day03.mp4 --props=props.json
 
 The look is flat: grey paper, black walls, grey visited cells, and red for what changed in the last few steps. The video is 1920 by 1080 at 30 frames per second. Playback takes 4 to 20 seconds, followed by a 2 second hold with no red, so the last frame is a clean result.
 
+## Series board
+
+The `aoc-series-board` composition draws one cell per day with the current day lit, as a cover for the whole run. Render it with `npx remotion render src/Root.tsx aoc-series-board out/board.mp4`. The text and the lit day are the default props in `src/Root.tsx`.
+
 ## Limits
 
 Only grids work so far. A trace starts from your puzzle data, so a video made from it shows that data. Advent of Code asks people not to publish puzzle inputs, so check its rules before you post one. Traces are gitignored in this repository.
