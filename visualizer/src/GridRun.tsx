@@ -10,18 +10,9 @@ import {
   playbackFrames,
   replayGrid,
 } from './trace';
+import { LedgerRows, layoutLedger, ledgerItems } from './Ledger';
+import { FONT, INK, INK_2, PAPER, RULE, SIGNAL, VISITED } from './look';
 
-// Flat print look: cool grey paper, one ink, one signal color. No gradients,
-// no glow, no rounded cards. Text colors keep AA contrast on the paper.
-const PAPER = '#E6E9E8';
-const INK = '#14171A';
-const INK_2 = '#4A4F57';
-const VISITED = '#B9C0C4';
-const RULE = '#CBD0D3';
-const SIGNAL = '#D9381E';
-
-const FONT = "'Atkinson Hyperlegible Mono', monospace";
-const CHAR_WIDTH_EM = 0.64;
 const GLYPH_MIN_CELL = 18;
 
 export const AocGridRunSchema = z.object({
@@ -33,20 +24,6 @@ export const AocGridRunSchema = z.object({
   lines: z.number().int().nonnegative().optional(),
 });
 export type AocGridRunProps = z.infer<typeof AocGridRunSchema>;
-
-function formatMs(value: number | undefined): string {
-  if (value === undefined) {
-    return '--';
-  }
-  return value < 100 ? `${value.toFixed(1)} ms` : `${Math.round(value)} ms`;
-}
-
-interface LedgerItem {
-  label: string;
-  value: string;
-  /** Longest value this item will show, used to reserve space. */
-  widest: string;
-}
 
 export const AocGridRun: React.FC<AocGridRunProps> = ({
   traceJsonl,
@@ -70,38 +47,15 @@ export const AocGridRun: React.FC<AocGridRunProps> = ({
 
   const margin = Math.round(Math.min(width, height) * 0.06);
   const fontSize = Math.round(Math.min(width, height) * 0.032);
-  const charW = fontSize * CHAR_WIDTH_EM;
-  const lineH = Math.round(fontSize * 1.9);
   const gapY = Math.round(fontSize * 0.8);
   const innerW = width - margin * 2;
 
-  const stepValue = `${applied}/${total}`;
-  const items: LedgerItem[] = [
-    { label: 'day', value: String(day).padStart(2, '0'), widest: '00' },
-    { label: 'lang', value: language, widest: language },
-    { label: 'p1', value: formatMs(part1Ms), widest: formatMs(part1Ms) },
-    { label: 'p2', value: formatMs(part2Ms), widest: formatMs(part2Ms) },
-    {
-      label: 'lines',
-      value: lines === undefined ? '--' : String(lines),
-      widest: lines === undefined ? '--' : String(lines),
-    },
-    { label: 'step', value: stepValue, widest: `${total}/${total}` },
-  ];
-  let cursor = 0;
-  let row = 0;
-  const placed = items.map((item) => {
-    const w = (item.label.length + 1 + item.widest.length) * charW;
-    if (cursor > 0 && cursor + w > innerW) {
-      row += 1;
-      cursor = 0;
-    }
-    const at = { ...item, x: cursor, row };
-    cursor += w + charW * 4;
-    return at;
-  });
-  const ledgerRows = row + 1;
-  const ledgerHeight = ledgerRows * lineH + Math.round(fontSize * 0.4);
+  const ledger = layoutLedger(
+    ledgerItems({ day, language, part1Ms, part2Ms, lines }, 'step', applied, total),
+    innerW,
+    fontSize,
+  );
+  const ledgerHeight = ledger.height;
 
   const areaH = height - margin * 2 - ledgerHeight - gapY;
   const cell = Math.floor(Math.min(innerW / trace.width, areaH / trace.height));
@@ -195,26 +149,13 @@ export const AocGridRun: React.FC<AocGridRunProps> = ({
         {hotPath.length > 0 && <path d={hotPath.join('')} fill={SIGNAL} />}
         {glyphs}
 
-        <path
-          d={`M${margin} ${ledgerTop}h${innerW}`}
-          stroke={INK}
-          strokeWidth={2}
-          fill="none"
+        <LedgerRows
+          layout={ledger}
+          margin={margin}
+          innerW={innerW}
+          top={ledgerTop}
+          fontSize={fontSize}
         />
-        {placed.map((item) => (
-          <text
-            key={item.label}
-            x={margin + item.x}
-            y={ledgerTop + Math.round(fontSize * 1.6) + item.row * lineH}
-            fontFamily={FONT}
-            fontSize={fontSize}
-          >
-            <tspan fill={INK_2}>{`${item.label} `}</tspan>
-            <tspan fill={INK} fontWeight={700}>
-              {item.value}
-            </tspan>
-          </text>
-        ))}
       </svg>
     </AbsoluteFill>
   );
