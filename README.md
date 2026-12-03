@@ -10,7 +10,7 @@ Each row has the language, how long each part takes to run, and the number of li
 
 | Day | Language | Part 1 (ms) | Part 2 (ms) | Lines |
 | :-- | :-- | --: | --: | --: |
-| [1](https://adventofcode.com/2026/day/1) | Python | 1.3 |  | 15 |
+| [1](https://adventofcode.com/2026/day/1) | Python |  | 1.2 | 15 |
 | [2](https://adventofcode.com/2026/day/2) |  |  |  |  |
 | [3](https://adventofcode.com/2026/day/3) |  |  |  |  |
 | [4](https://adventofcode.com/2026/day/4) |  |  |  |  |
