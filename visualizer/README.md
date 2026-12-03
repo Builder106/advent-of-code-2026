@@ -32,6 +32,20 @@ The look is flat: grey paper, black walls, grey visited cells, and red for what 
 
 The `aoc-series-board` composition draws one cell per day with the current day lit, as a cover for the whole run. Render it with `npx remotion render src/Root.tsx aoc-series-board out/board.mp4`. The text and the lit day are the default props in `src/Root.tsx`.
 
+## Counting puzzles
+
+Some puzzles tally how often each number appears. The `aoc-counts-run` composition draws those: one tick per line the program reads, stacked in a column for each value, then the columns slide into the order the program sorted them. The three values it used turn red and are drawn again, larger, in an inset.
+
+The trace has a header with the lowest and highest value, one `{"add":412}` line for each number read, and a last line with the sorted values and the ones the program picked:
+
+```
+{"v":1,"kind":"counts","lo":100,"hi":999}
+{"add":412}
+{"sorted":[412],"picked":[412]}
+```
+
+The renderer rejects a trace whose sorted line does not match its own counts, so a bug in the writer shows up before a video does. The ledger takes the same props as the grid video. It plays for 17 seconds at 1920 by 1080.
+
 ## Limits
 
-Only grids work so far. A trace starts from your puzzle data, so a video made from it shows that data. Advent of Code asks people not to publish puzzle inputs, so check its rules before you post one. Traces are gitignored in this repository.
+Only grids and counting puzzles work so far. A trace starts from your puzzle data, so a video made from it shows that data. Advent of Code asks people not to publish puzzle inputs, so check its rules before you post one. Traces are gitignored in this repository.

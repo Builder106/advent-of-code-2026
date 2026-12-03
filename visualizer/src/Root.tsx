@@ -4,7 +4,10 @@ import '@fontsource/atkinson-hyperlegible-mono/700.css';
 import React from 'react';
 import { Composition, type CalculateMetadataFunction, registerRoot } from 'remotion';
 import { AocGridRun, AocGridRunSchema, type AocGridRunProps } from './GridRun';
+import { AocCountsRun, AocCountsRunSchema, type AocCountsRunProps } from './CountsRun';
+import { COUNTS_DURATION } from './counts';
 import { SeriesBoard, SeriesBoardSchema, type SeriesBoardProps } from './SeriesBoard';
+import { SYNTHETIC_COUNTS_TINY } from './synthetic-counts';
 import { SYNTHETIC_FLOOD_FILL_SMALL } from './synthetic-flood-fill';
 import { durationFor, parseGridTrace } from './trace';
 
@@ -29,6 +32,22 @@ const Root: React.FC = () => (
           day: 1,
           language: 'sample',
         } as AocGridRunProps
+      }
+    />
+    <Composition
+      id="aoc-counts-run"
+      component={AocCountsRun}
+      schema={AocCountsRunSchema}
+      durationInFrames={COUNTS_DURATION}
+      fps={30}
+      width={1920}
+      height={1080}
+      defaultProps={
+        {
+          traceJsonl: SYNTHETIC_COUNTS_TINY,
+          day: 1,
+          language: 'sample',
+        } as AocCountsRunProps
       }
     />
     <Composition
