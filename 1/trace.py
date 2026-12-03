@@ -73,7 +73,7 @@ props = {
     "traceJsonl": trace_jsonl,
     "day": 1,
     "language": "python",
-    "part1Ms": round(statistics.median(timings), 2),
+    "part2Ms": round(statistics.median(timings), 2),
     "lines": code_lines,
 }
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -82,5 +82,5 @@ with open(OUT, "w") as f:
 
 print(
     f"answers match; adds={len(trace)} distinct={len(items)} "
-    f"p1 median of {RUNS} runs={props['part1Ms']} ms lines={code_lines}"
+    f"p2 median of {RUNS} runs={props['part2Ms']} ms lines={code_lines}"
 )
