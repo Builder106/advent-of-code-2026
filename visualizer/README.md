@@ -46,6 +46,16 @@ The trace has a header with the lowest and highest value, one `{"add":412}` line
 
 The renderer rejects a trace whose sorted line does not match its own counts, so a bug in the writer shows up before a video does. The ledger takes the same props as the grid video. It plays for 17 seconds at 1920 by 1080.
 
+## Captioned clips
+
+A rendered replay is silent. To post one, cut it together with the recorded narration and captions. The captions use the same black and grey as the visualizer, set in Atkinson Hyperlegible Mono, which has an open license.
+
+- Captions are only the words that were said. Speech-to-text gets names and short words wrong, so check every line against the audio before posting.
+- Key terms, such as the names of data types and operations, print in the signal red so viewers can follow them. Keep that list short.
+- Each caption bounces in over about a fifth of a second, then stays until the next line.
+- Typing plays at real speed, so the explanation stays in. Speeding it up hides the reasoning.
+- Anything on screen that shows puzzle data is cut or covered. Check every frame of the editor and browser, not only a sample of them.
+
 ## Limits
 
 Only grids and counting puzzles work so far. A trace starts from your puzzle data, so a video made from it shows that data. Advent of Code asks people not to publish puzzle inputs, so check its rules before you post one. Traces are gitignored in this repository.
