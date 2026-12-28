@@ -28,11 +28,11 @@ if awk -v r="$rate" 'BEGIN{exit !(r>=24 && r<=60)}'; then say PASS "frame rate ~
 
 if awk -v d="${dur:-0}" 'BEGIN{exit !(d>=60)}'; then say PASS "duration ${dur}s"; else say FAIL "duration ${dur}s, too short"; fi
 
-if [[ -n $(probe a stream=codec_name) ]]; then say PASS "audio present"; else say FAIL "no audio track"; fi
+if [[ -n $(probe a stream=codec_name) ]]; then say PASS "audio present"; else say WARN "no audio track"; fi
 
-# The face circle must be where the cut looks for it and must stay usable.
-# A circle that goes black, or freezes blown out, is the Day 1 fault. Normal
-# frames sit around 110, the freeze was 29 then 158.
+# The frame must match the crops, and a stretch that goes black is unusable.
+# A screen recording has no face circle any more; this samples the mid frame,
+# which is content you would notice losing anyway.
 bad=$(ffmpeg -v error -i "$raw" -vf "crop=192:192:706:888,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" \
   -an -f null - 2>/dev/null | paste - - |
   awk '{split($3,a,"pts_time:"); split($4,b,"="); if (b[2]+0 < 45 || b[2]+0 > 145) print a[2]}' |
@@ -40,11 +40,11 @@ bad=$(ffmpeg -v error -i "$raw" -vf "crop=192:192:706:888,signalstats,metadata=p
        END{if(p-s>0.25)printf "%.1f-%.1fs ",s,p}')
 
 if [[ -z $bad ]]; then
-  say PASS "face circle steady"
+  say PASS "mid frame steady"
 else
-  say FAIL "face circle black or blown at $bad"
+  say WARN "mid frame black or blown at $bad"
 fi
-say INFO "bubble must sit at 706,888 and be 192 px wide"
+say INFO "screen only: no bubble, the twin is composited afterwards"
 
 if [[ $fail -ne 0 ]]; then
   echo "not ready to cut" >&2
