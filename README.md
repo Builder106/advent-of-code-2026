@@ -2,7 +2,9 @@
 
 These are my solutions to Advent of Code 2026, a set of programming puzzles that unlock one a day from December 1. Last year there were twelve, and I expect the same this year.
 
-Each day I pick OCaml, Python or TypeScript, solve the puzzle myself, and post a short video of it on X and LinkedIn. I use tools only for the graphics in the posts, and the one that makes them is in [visualizer](visualizer). I'm doing this in public so anyone can see what each day took.
+Each day I pick OCaml, Python or TypeScript, solve the puzzle myself, and post a short video of it on X and LinkedIn. I'm doing this in public so anyone can see what each day took.
+
+The solving is mine. The voice and face in the videos are a digital twin of me reading a script I wrote from that day's session, so the presenter is generated. Everything else in the video is real: the screen recording is the actual solve, the timings come from real runs, and the graphics tool is in [visualizer](visualizer).
 
 ## Daily results
 
@@ -29,4 +31,6 @@ Every person gets their own puzzle data from the site, and Advent of Code asks p
 
 ## Folders
 
-Each day gets a folder, `day01` through `day12`, and one commit. The `visualizer` folder is separate and has its own README.
+Each day gets a numbered folder, `1` through `12`, and one commit. The `visualizer` folder is separate and has its own README.
+
+Making a video is three steps. `twin.sh` renders a narration in my own voice and face through the HeyGen API, `compose.sh` puts that transparent clip over the screen recording with captions, and `check-raw.sh` checks a take before either runs. `fonts` holds the caption font.
