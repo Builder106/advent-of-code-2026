@@ -33,4 +33,4 @@ Every person gets their own puzzle data from the site, and Advent of Code asks p
 
 Each day gets a numbered folder, `1` through `12`, and one commit. The `visualizer` folder is separate and has its own README.
 
-Making a video is three steps. `twin.sh` renders a narration in my own voice and face through the HeyGen API, `compose.sh` puts that transparent clip over the screen recording with captions, and `check-raw.sh` checks a take before either runs. `fonts` holds the caption font.
+`check-raw.sh` checks a screen recording before editing, and `compose.sh` puts the video together with captions. `fonts` holds the caption font.
