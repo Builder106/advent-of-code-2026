@@ -4,7 +4,7 @@ These are my solutions to Advent of Code 2026, a set of programming puzzles that
 
 Each day I pick OCaml, Python or TypeScript and post a short video of it on X and LinkedIn. I'm doing this in public so anyone can see what each day took.
 
-The voice and face in the videos are a digital twin of me reading a script I wrote from that day's session, so the presenter is generated. The timings come from real runs, and the graphics tool is in [visualizer](visualizer).
+The timings come from real runs, and the graphics tool is in [visualizer](visualizer).
 
 ## Daily results
 
